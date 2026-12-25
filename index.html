@@ -1,955 +1,916 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>멍박사의 연애 성향 & 이성 관계 테스트</title>
-  <!-- Pretendard & Noto Sans KR 폰트 -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>성향·관계 인사이트 리포트 | 공유 카드 포함 완성본</title>
   <style>
     :root {
-      --bg-pink: #ffeef2;
-      --bg-cream: #fff9f5;
-      --card-bg: #ffffff;
-      --accent-pink: #ff7e95;
-      --accent-peach: #ffb085;
-      --accent-lavender: #c7a9ff;
-      --text-main: #3a2d2d;
-      --text-sub: #7d6b6b;
-      --line-soft: #f5dfe3;
+      --bg: #f6f5f4;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --line: #e4e4e7;
+      --accent: #e11d48;
+      --accent-soft: #fff1f2;
+      --dark: #18181b;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Pretendard Variable", "Pretendard", "Noto Sans KR", sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 15% 15%, #ffd9e2 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, #ffe6d5 0%, transparent 40%),
-        radial-gradient(circle at 50% 90%, #f5e6ff 0%, transparent 50%),
-        linear-gradient(180deg, #fff5f7 0%, #fffaf6 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
-
-    .app-shell {
-      width: 100%;
-      max-width: 430px;
-      min-height: 760px;
-      background: linear-gradient(180deg, #fffdfc 0%, #fff7f4 100%);
-      border-radius: 36px;
-      border: 4px solid #ffffff;
-      box-shadow:
-        0 20px 50px rgba(255, 126, 149, 0.18),
-        0 4px 16px rgba(120, 80, 80, 0.06);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
     }
-
-    /* 화면 전환 애니메이션 */
-    .screen {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      padding: 22px 20px 26px;
-      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* 강아지 아바타 바운스 */
-    @keyframes floatBounce {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
-    }
-
-    @keyframes happyWiggle {
-      0% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.06) rotate(-5deg); }
-      50% { transform: scale(1.08) rotate(5deg); }
-      75% { transform: scale(1.04) rotate(-3deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    @keyframes sniffPulse {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(4px) scale(1.04); }
-    }
-
-    .dog-idle {
-      animation: floatBounce 3.2s ease-in-out infinite;
-    }
-
-    .dog-happy {
-      animation: happyWiggle 0.45s ease-in-out;
-    }
-
-    .dog-sniff {
-      animation: sniffPulse 0.7s ease-in-out infinite;
-    }
-
-    /* 프로그레스 바 */
-    .progress-track {
-      position: relative;
-      height: 8px;
-      background: #f0e3e5;
-      border-radius: 999px;
-      flex: 1;
-    }
-
-    .progress-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ff7e95 0%, #ffa887 100%);
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .progress-heart {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 2px 4px rgba(255, 100, 130, 0.4));
-    }
-
-    /* 말풍선 */
-    .speech-bubble {
-      position: relative;
-      background: #ffffff;
-      border: 1.5px solid #f7dce1;
+    .card {
+      background: var(--card);
       border-radius: 20px;
-      padding: 10px 14px;
-      box-shadow: 0 6px 16px rgba(255, 140, 160, 0.1);
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: #543e3e;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      margin-bottom: 14px;
     }
-
-    .speech-bubble::before {
-      content: "";
-      position: absolute;
-      left: -8px;
-      top: 50%;
-      transform: translateY(-50%);
-      border-top: 7px solid transparent;
-      border-bottom: 7px solid transparent;
-      border-right: 8px solid #f7dce1;
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-
-    .speech-bubble::after {
-      content: "";
-      position: absolute;
-      left: -6px;
-      top: 50%;
-      transform: translateY(-50%);
-      border-top: 6px solid transparent;
-      border-bottom: 6px solid transparent;
-      border-right: 7px solid #ffffff;
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
-
-    /* 질문 카드 */
-    .question-card {
-      position: relative;
-      background: linear-gradient(145deg, #fff5f7 0%, #fff0e6 100%);
-      border: 2px solid #ffffff;
-      border-radius: 26px;
-      padding: 26px 20px;
-      box-shadow:
-        0 10px 26px rgba(255, 150, 140, 0.14),
-        inset 0 0 0 1px rgba(255, 195, 205, 0.45);
+    .sub-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 12px 0 4px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .lead {
+      margin: 0;
+      font-size: 14px;
+      color: #52525b;
+    }
+    .progress-wrap { margin-top: 14px; }
+    .progress-bar {
+      height: 6px;
+      background: #f4f4f5;
+      border-radius: 999px;
       overflow: hidden;
     }
-
-    .question-card::before,
-    .question-card::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
     }
-
-    .question-card::before {
-      width: 90px;
-      height: 90px;
-      background: rgba(255, 182, 193, 0.28);
-      top: -28px;
-      left: -28px;
-    }
-
-    .question-card::after {
-      width: 84px;
-      height: 84px;
-      background: rgba(255, 200, 165, 0.3);
-      bottom: -30px;
-      right: -24px;
-    }
-
-    /* 선택지 버튼 */
-    .choice-card {
+    .choice-btn {
       width: 100%;
       text-align: left;
-      border-radius: 22px;
-      padding: 16px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border: 2px solid transparent;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .choice-a {
-      background: linear-gradient(135deg, #ffeef0 0%, #fff3e6 100%);
-      border-color: #ffd6d6;
-      box-shadow: 0 6px 16px rgba(255, 140, 140, 0.12);
-    }
-
-    .choice-b {
-      background: linear-gradient(135deg, #f8edff 0%, #ffedf3 100%);
-      border-color: #e6d4f7;
-      box-shadow: 0 6px 16px rgba(190, 140, 220, 0.12);
-    }
-
-    .choice-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(255, 126, 149, 0.18);
-    }
-
-    .choice-card:active {
-      transform: scale(0.985);
-    }
-
-    .choice-card.selected {
-      transform: scale(1.02);
-      border-color: #ff6f8c !important;
-      box-shadow: 0 10px 24px rgba(255, 111, 140, 0.28) !important;
-    }
-
-    .choice-card.dimmed {
-      opacity: 0.45;
-      transform: scale(0.98);
-    }
-
-    .badge-a {
-      background: linear-gradient(135deg, #ff7e95, #ffa182);
-    }
-
-    .badge-b {
-      background: linear-gradient(135deg, #c29dff, #ff9ab8);
-    }
-
-    /* 기본 버튼 */
-    .btn-primary {
-      background: linear-gradient(135deg, #ff7e95 0%, #ffa07a 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(255, 126, 149, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(255, 126, 149, 0.42);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: #6b5555;
-      border: 1.5px solid #f0d7dc;
-      border-radius: 18px;
-      font-weight: 600;
-      transition: background 0.2s ease, transform 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      background: #fff4f6;
-      transform: translateY(-1px);
-    }
-
-    /* 토스트 */
-    .toast {
-      position: absolute;
-      left: 50%;
-      bottom: 26px;
-      transform: translate(-50%, 20px);
-      background: rgba(58, 45, 45, 0.92);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
       font-size: 13px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 50;
-      white-space: nowrap;
+      color: var(--text);
+      cursor: pointer;
+      margin-top: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      background: #f4f4f5;
+      color: #3f3f46;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .axis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .axis-box {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .axis-box .k { font-size: 11px; color: var(--muted); }
+    .axis-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .match-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+    .match-title span { color: var(--accent); }
+    .box-soft {
+      background: #fafafa;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    .box-rose {
+      background: var(--accent-soft);
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .locked-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #3f3f46;
+      margin-top: 8px;
+    }
+    .flaw-card {
+      background: #fafafa;
+      border: 1px solid #f4f4f5;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .buffer {
+      margin-top: 8px;
+      background: #fff;
+      color: #be123c;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .playbook {
+      background: var(--dark);
+      color: #f4f4f5;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .playbook strong { color: #fff; }
+    .consent {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 12px;
+      color: #52525b;
+      margin-top: 14px;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--dark);
+      color: #fff;
+    }
+    .btn:disabled {
+      background: #d4d4d8;
+      cursor: not-allowed;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: #f4f4f5;
+      color: #27272a;
+      margin-top: 8px;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .share-preview-box {
+      margin-top: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #111113;
+    }
+    .share-preview-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-row .btn { margin-top: 0; padding: 12px; font-size: 13px; }
+    footer {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 4px 0;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-
-  <main class="app-shell">
-    <!-- ==================== 1. 인트로 화면 ==================== -->
-    <section id="screen-intro" class="screen active justify-between">
-      <div class="flex items-center justify-between pt-1">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#ffe9ed] text-[#d95b74]">
-          🐾 멍멍이 연애 상담소
-        </span>
-        <span class="text-xs font-medium text-[#9a8484]">약 1분 소요</span>
+  <main class="wrap">
+    <section id="quizScreen" class="card">
+      <div class="row-between">
+        <span class="badge">6문항 성향 체크</span>
+        <span id="qCounter" class="sub-tag">1 / 6</span>
       </div>
-
-      <div class="flex flex-col items-center text-center my-auto py-4">
-        <!-- 인트로 멍박사 SVG -->
-        <div id="intro-dog" class="w-44 h-44 mb-3 dog-idle flex items-center justify-center"></div>
-
-        <div class="bg-white border border-[#f7dce1] rounded-2xl px-4 py-2.5 shadow-sm mb-5 relative">
-          <p class="text-[13.5px] font-medium text-[#5d4747]">
-            “반갑다멍! 너의 진짜 <span class="text-[#ff6f8c] font-bold">연애 스타일</span>이 궁금하다멍!”
-          </p>
-        </div>
-
-        <h1 class="text-[28px] font-extrabold leading-tight tracking-tight text-[#3a2d2d] mb-2">
-          연애 성향 &amp; 이성 관계<br />
-          <span class="text-[#ff758f]">멍박사 테스트</span>
-        </h1>
-        <p class="text-[14.5px] text-[#7d6b6b] leading-relaxed max-w-[300px]">
-          갈등 해결부터 연락 빈도, 데이트 취향까지!<br />
-          7개의 질문으로 알아보는 나와 찰떡인 강아지 유형 🐶
-        </p>
-
-        <div class="flex flex-wrap justify-center gap-2 mt-5">
-          <span class="px-3 py-1 rounded-full bg-white border border-[#f3dde1] text-xs text-[#7d6b6b]">#갈등해결</span>
-          <span class="px-3 py-1 rounded-full bg-white border border-[#f3dde1] text-xs text-[#7d6b6b]">#연락빈도</span>
-          <span class="px-3 py-1 rounded-full bg-white border border-[#f3dde1] text-xs text-[#7d6b6b]">#강아지궁합</span>
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
         </div>
       </div>
-
-      <div class="space-y-2.5">
-        <button id="btn-start" type="button" class="btn-primary w-full py-4 text-[16px] flex items-center justify-center gap-2">
-          <span>테스트 시작하기</span>
-          <span>🐾</span>
-        </button>
-        <p class="text-center text-xs text-[#a58f8f]">답변을 누르면 다음 질문으로 자동 이동됩니다.</p>
-      </div>
+      <h2 id="qTitle" style="margin-top:16px; font-size:18px;">질문 로딩 중...</h2>
+      <p class="lead" style="font-size:12px;">이성과의 초반 관계·연락 상황을 떠올리며 가장 가까운 선택지를 눌러주세요.</p>
+      <div id="choiceList"></div>
+      <button id="prevBtn" class="btn btn-ghost hidden" type="button">이전 질문</button>
     </section>
 
-    <!-- ==================== 2. 질문 화면 ==================== -->
-    <section id="screen-question" class="screen">
-      <!-- 상단 헤더 -->
-      <header class="flex items-center justify-between pb-3 border-b border-[#f3e1e4]">
-        <button id="btn-back" type="button" aria-label="이전 질문" class="w-9 h-9 rounded-full hover:bg-[#ffeef1] flex items-center justify-center text-[#543e3e] transition">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 18l-6-6 6-6"/>
-          </svg>
-        </button>
-        <h2 class="text-[15px] font-bold text-[#3a2d2d]">연애 성향 &amp; 이성 관계</h2>
-        <button id="btn-share-top" type="button" aria-label="링크 복사" class="w-9 h-9 rounded-full hover:bg-[#ffeef1] flex items-center justify-center text-[#543e3e] transition">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-        </button>
-      </header>
-
-      <!-- 프로그레스 바 -->
-      <div class="flex items-center gap-3 mt-4 mb-4">
-        <span id="q-counter" class="text-[13px] font-extrabold text-[#3a2d2d] whitespace-nowrap">
-          Q. 01 <span class="text-[#a08b8b] font-semibold">/ 07</span>
-        </span>
-        <div class="progress-track">
-          <div id="progress-fill" class="progress-fill" style="width: 14%;"></div>
-          <div id="progress-heart" class="progress-heart" style="left: 14%;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ff6e89" stroke="#fff" stroke-width="1.5">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
+    <div id="resultScreen" class="hidden">
+      <header class="card">
+        <div class="row-between">
+          <span class="badge">성향·관계 인사이트 리포트</span>
+          <span class="sub-tag">참고용 · 비임상</span>
+        </div>
+        <h1 id="resType">섬세관찰자</h1>
+        <p id="resHeadline" class="lead"></p>
+        <div id="resChips" class="chips"></div>
+        <div class="axis-grid">
+          <div class="axis-box">
+            <div class="k">소통 템포</div>
+            <div id="scoreTempo" class="v">-</div>
+          </div>
+          <div class="axis-box">
+            <div class="k">보완성</div>
+            <div id="scoreComplement" class="v">-</div>
+          </div>
+          <div class="axis-box">
+            <div class="k">갈등 회복</div>
+            <div id="scoreConflict" class="v">-</div>
           </div>
         </div>
-      </div>
-
-      <!-- 카테고리 뱃지 -->
-      <div class="flex justify-center mb-3">
-        <span id="q-category" class="px-4 py-1.5 rounded-full bg-[#ffe6dc] text-[#7a4b3a] text-[12.5px] font-bold">
-          연애 갈등 해결 스타일
-        </span>
-      </div>
-
-      <!-- 멍박사 반응 영역 -->
-      <div class="flex items-center gap-3 mb-4 px-1">
-        <div id="q-dog-avatar" class="w-16 h-16 shrink-0 flex items-center justify-center"></div>
-        <div class="speech-bubble flex-1">
-          <span id="q-dog-line">솔직하게 골라보라멍! 멍박사가 다 듣고 있다멍!</span>
-        </div>
-      </div>
-
-      <!-- 질문 본문 카드 -->
-      <div id="question-card" class="question-card text-center mb-4">
-        <div class="relative z-10">
-          <h3 id="q-title" class="text-[20px] font-extrabold leading-snug text-[#2f2323] mb-2">
-            연인과 서운한 일이 생겼을 때,<br />당신의 대처 방식은?
-          </h3>
-          <p id="q-subtitle" class="text-[13px] text-[#7d6868]">
-            솔직한 내 연애 스타일을 골라보세요
-          </p>
-        </div>
-      </div>
-
-      <!-- 선택지 A / B (다음 질문 버튼 없음 - 클릭 시 자동 전환) -->
-      <div class="space-y-3 mt-1">
-        <button id="btn-choice-a" type="button" class="choice-card choice-a">
-          <span class="badge-a w-8 h-8 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">A</span>
-          <span id="choice-a-text" class="flex-1 text-[14.5px] font-bold leading-snug text-[#3a2d2d]"></span>
-          <span id="choice-a-icon" class="text-2xl shrink-0"></span>
+        <button id="toggleShareBtn" class="btn btn-accent" type="button">
+          공유용 카드 미리보기 (카톡·스토리)
         </button>
 
-        <button id="btn-choice-b" type="button" class="choice-card choice-b">
-          <span class="badge-b w-8 h-8 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">B</span>
-          <span id="choice-b-text" class="flex-1 text-[14.5px] font-bold leading-snug text-[#3a2d2d]"></span>
-          <span id="choice-b-icon" class="text-2xl shrink-0"></span>
-        </button>
-      </div>
-
-      <!-- 하단 자동 이동 안내 문구 -->
-      <div class="mt-auto pt-5 flex items-center justify-between border-t border-[#f3e1e4] text-[12.5px] text-[#9b8585]">
-        <span>답변을 선택하면 다음 질문으로 자동 이동됩니다.</span>
-        <span class="text-[#d3b4b9]">🐾</span>
-      </div>
-    </section>
-
-    <!-- ==================== 3. 로딩 화면 ==================== -->
-    <section id="screen-loading" class="screen items-center justify-center text-center">
-      <div id="loading-dog" class="w-40 h-40 mb-4 dog-sniff flex items-center justify-center"></div>
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffe9ed] text-[#d95b74] text-xs font-bold mb-3">
-        킁킁… 냄새 맡는 중…
-      </div>
-      <h2 class="text-[22px] font-extrabold text-[#3a2d2d] mb-2">
-        멍박사가 연애 성향을<br />분석하고 있어요!
-      </h2>
-      <p class="text-[14px] text-[#7d6b6b]">
-        가장 닮은 강아지 연애 유형을 찾는 중이다멍…
-      </p>
-      <div class="w-52 h-2.5 bg-[#f2e2e5] rounded-full overflow-hidden mt-6">
-        <div id="loading-bar" class="h-full rounded-full bg-gradient-to-r from-[#ff7e95] to-[#ffa887]" style="width: 10%; transition: width 1.6s ease-out;"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. 결과 화면 ==================== -->
-    <section id="screen-result" class="screen">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold text-[#ff758f] bg-[#ffeef1] px-3 py-1 rounded-full">
-          멍박사 진단 완료!
-        </span>
-        <span id="result-code" class="text-xs font-bold text-[#9a8484]">TYPE A</span>
-      </div>
-
-      <div class="bg-white rounded-[28px] border border-[#f5dfe3] p-5 text-center shadow-[0_12px_28px_rgba(255,140,160,0.14)] mb-4">
-        <p id="result-sub" class="text-[13px] font-bold text-[#e07489] mb-1"></p>
-        <h2 id="result-title" class="text-[23px] font-extrabold text-[#3a2d2d] leading-tight mb-3"></h2>
-
-        <div id="result-dog" class="w-36 h-36 mx-auto my-2 dog-idle flex items-center justify-center"></div>
-
-        <div id="result-tags" class="flex flex-wrap justify-center gap-1.5 mt-3 mb-4"></div>
-
-        <p id="result-desc" class="text-[14px] leading-relaxed text-[#5d4a4a] bg-[#fff8f6] rounded-2xl p-3.5 text-left"></p>
-      </div>
-
-      <!-- 장점 / 주의점 -->
-      <div class="grid grid-cols-2 gap-2.5 mb-3">
-        <div class="bg-[#fff4f6] border border-[#fbdde3] rounded-2xl p-3.5">
-          <p class="text-xs font-extrabold text-[#d95b74] mb-1.5">💖 연애 장점</p>
-          <p id="result-strength" class="text-[12.5px] leading-relaxed text-[#594444]"></p>
+        <div id="sharePanel" class="hidden">
+          <div class="share-preview-box">
+            <img id="shareImg" alt="공유용 결과 카드 미리보기" />
+          </div>
+          <div class="btn-row">
+            <button id="downloadPngBtn" class="btn" type="button">PNG 다운로드</button>
+            <button id="nativeShareBtn" class="btn btn-ghost" type="button">기기 공유하기</button>
+          </div>
+          <p id="shareStatus" class="sub-tag" style="margin-top:6px; text-align:center;"></p>
         </div>
-        <div class="bg-[#f8f2ff] border border-[#e7dbf7] rounded-2xl p-3.5">
-          <p class="text-xs font-extrabold text-[#8562b8] mb-1.5">⚠️ 주의할 점</p>
-          <p id="result-caution" class="text-[12.5px] leading-relaxed text-[#594444]"></p>
+      </header>
+
+      <section class="card">
+        <h2>✨ 매력 스냅샷</h2>
+        <p id="resSnapshot" class="lead"></p>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <h2>💞 잘 맞는 유형</h2>
+          <span class="sub-tag">자체 가중치 모델</span>
         </div>
-      </div>
+        <p class="match-title">
+          나와 잘 맞는 유형은 <span id="matchName">****유형</span>이에요.
+        </p>
+        <p id="matchTease" class="lead" style="font-size:13px;"></p>
 
-      <!-- 찰떡 궁합 -->
-      <div class="bg-gradient-to-r from-[#fff3e8] to-[#ffeef2] border border-[#f8dce0] rounded-2xl p-3.5 flex items-center justify-between gap-3 mb-5">
-        <div>
-          <p class="text-[11.5px] font-bold text-[#c76e57]">🐾 나와 찰떡궁합인 유형</p>
-          <p id="result-match" class="text-[14.5px] font-extrabold text-[#3a2d2d] mt-0.5"></p>
+        <div id="matchLocked" class="box-soft">
+          끌리는 이유 · 충돌 포인트 · 복붙용 첫 대화 스크립트는 잠금 해제 시 공개됩니다.
         </div>
-        <span class="text-2xl">💞</span>
-      </div>
+        <div id="matchUnlocked" class="box-rose hidden"></div>
+      </section>
 
-      <!-- 액션 버튼 -->
-      <div class="space-y-2.5 mt-auto">
-        <button id="btn-copy-link" type="button" class="btn-primary w-full py-3.5 text-[15px] flex items-center justify-center gap-2">
-          <span>결과 링크 복사하기</span>
-          <span>🔗</span>
-        </button>
-        <button id="btn-restart" type="button" class="btn-secondary w-full py-3 text-[14.5px]">
-          다시 테스트하기 ↺
-        </button>
-      </div>
-    </section>
+      <section class="card">
+        <h2>🔍 이성 시선에서 보일 수 있는 단점</h2>
+        <div id="previewFlawBox" class="box-rose" style="margin-top:10px;"></div>
 
-    <!-- 토스트 메시지 -->
-    <div id="toast" class="toast">링크가 복사되었다멍! 친구에게 공유해 봐!</div>
+        <div id="lockedSection">
+          <div id="lockedList"></div>
+          <label class="consent">
+            <input id="agreeCheck" type="checkbox" checked />
+            <span>
+              본 리포트는 공인·임상 심리검사가 아닌 자기이해 참고용 콘텐츠이며,
+              열람 개시 후 환불 제한 규정에 동의합니다.
+            </span>
+          </label>
+          <button id="unlockBtn" class="btn" type="button">
+            나머지 단점·매력 공략·궁합 전체 보기 (데모 해제)
+          </button>
+        </div>
+
+        <div id="unlockedSection" class="hidden">
+          <div id="unlockedFlaws"></div>
+          <div id="playbookBox" class="playbook"></div>
+          <button id="lockAgainBtn" class="btn btn-ghost" type="button">잠금 상태로 되돌리기</button>
+        </div>
+      </section>
+
+      <button id="retakeBtn" class="btn btn-ghost" type="button">테스트 다시 하기</button>
+
+      <footer>
+        <p style="margin:10px 0 4px;">
+          안내: 제공되는 유형 분류 및 궁합 점수는 자체 기준의 참고용 콘텐츠이며 의학적·심리학적 진단을 대체하지 않습니다.
+        </p>
+        <p style="margin:0;">
+          환불 안내: 열람 개시 후 청약철회 제한 · 오류·중복 결제 시 전액 환불
+        </p>
+      </footer>
+    </div>
   </main>
 
+  <canvas id="shareCanvas" width="1080" height="1920" class="hidden"></canvas>
+
   <script>
-    /**
-     * Cute Puppy SVG Generator
-     * 상태(mood): 'happy' | 'curious' | 'thinking' | 'excited'
-     * 품종 컬러(palette): 'cream' | 'golden' | 'shiba' | 'maltese' | 'husky'
-     */
-    function renderDogSVG({ mood = "happy", palette = "cream" } = {}) {
-      const palettes = {
-        cream:   { fur: "#FDE7D4", ear: "#E9B996", snout: "#FFF8F2", cheek: "#FFAAB8", nose: "#5B3F3B", collar: "#FF7E95" },
-        golden:  { fur: "#F9CE82", ear: "#DDA24E", snout: "#FFF3DA", cheek: "#FF9EAD", nose: "#553A2E", collar: "#FF7E95" },
-        shiba:   { fur: "#F2B16D", ear: "#D98C47", snout: "#FFF6E9", cheek: "#FF98A8", nose: "#47332C", collar: "#8E7CFF" },
-        maltese: { fur: "#FFFFFF", ear: "#F4E8EA", snout: "#FFFDFD", cheek: "#FFB3C6", nose: "#5B4347", collar: "#FF98B4" },
-        husky:   { fur: "#DCE3EC", ear: "#7C8BA1", snout: "#F8FAFC", cheek: "#FFABB8", nose: "#334155", collar: "#5DA9E9" }
-      };
-      const c = palettes[palette] || palettes.cream;
+    const WEIGHTS = { tempo: 0.4, complement: 0.35, conflict: 0.25 };
 
-      // 눈 표정
-      let eyes = `
-        <circle cx="46" cy="57" r="4.2" fill="#3A2D2D"/>
-        <circle cx="74" cy="57" r="4.2" fill="#3A2D2D"/>
-        <circle cx="47.4" cy="55.6" r="1.4" fill="#FFFFFF"/>
-        <circle cx="75.4" cy="55.6" r="1.4" fill="#FFFFFF"/>
-      `;
-      if (mood === "excited") {
-        eyes = `
-          <path d="M40 58 Q46 51 52 58" fill="none" stroke="#3A2D2D" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M68 58 Q74 51 80 58" fill="none" stroke="#3A2D2D" stroke-width="3.2" stroke-linecap="round"/>
-        `;
-      } else if (mood === "thinking") {
-        eyes = `
-          <circle cx="46" cy="56" r="4" fill="#3A2D2D"/>
-          <circle cx="74" cy="58" r="3.6" fill="#3A2D2D"/>
-          <line x1="40" y1="48" x2="50" y2="50" stroke="#5B3F3B" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="70" y1="49" x2="79" y2="47" stroke="#5B3F3B" stroke-width="2.2" stroke-linecap="round"/>
-        `;
-      } else if (mood === "curious") {
-        eyes = `
-          <circle cx="46" cy="57" r="4.5" fill="#3A2D2D"/>
-          <circle cx="74" cy="57" r="4.5" fill="#3A2D2D"/>
-          <circle cx="47.5" cy="55.5" r="1.6" fill="#FFFFFF"/>
-          <circle cx="75.5" cy="55.5" r="1.6" fill="#FFFFFF"/>
-        `;
-      }
-
-      // 입 표정
-      let mouth = `
-        <path d="M60 66 L60 70" stroke="${c.nose}" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M53 70 Q56.5 74 60 70 Q63.5 74 67 70" fill="none" stroke="${c.nose}" stroke-width="2.4" stroke-linecap="round"/>
-      `;
-      if (mood === "excited") {
-        mouth += `<path d="M56 72 Q60 80 64 72 Z" fill="#FF7E95"/>`;
-      } else if (mood === "curious") {
-        mouth = `<ellipse cx="60" cy="72" rx="3.2" ry="4" fill="#FF98A8" stroke="${c.nose}" stroke-width="1.8"/>`;
-      }
-
-      // 하트 / 반짝이 장식
-      const deco = mood === "excited"
-        ? `<path d="M96 22c-2-3.5-7-3.5-9 0-2-3.5-7-3.5-9 0-1.5 2.7 0 6.2 9 11 9-4.8 10.5-8.3 9-11z" fill="#FF6F8C"/>
-           <circle cx="22" cy="28" r="3" fill="#FFD166"/>`
-        : mood === "curious"
-        ? `<text x="90" y="34" font-size="22" font-weight="800" fill="#FF7E95">?</text>`
-        : `<circle cx="96" cy="26" r="3" fill="#FFB085"/>
-           <circle cx="24" cy="30" r="2.2" fill="#FF9EB5"/>`;
-
-      return `
-        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
-          ${deco}
-          <!-- 귀 -->
-          <ellipse cx="30" cy="52" rx="14" ry="24" transform="rotate(18 30 52)" fill="${c.ear}" stroke="#E6D2D5" stroke-width="1"/>
-          <ellipse cx="90" cy="52" rx="14" ry="24" transform="rotate(-18 90 52)" fill="${c.ear}" stroke="#E6D2D5" stroke-width="1"/>
-          <!-- 얼굴 -->
-          <ellipse cx="60" cy="60" rx="34" ry="31" fill="${c.fur}" stroke="#EAD8DA" stroke-width="1.2"/>
-          <!-- 주둥이 -->
-          <ellipse cx="60" cy="69" rx="16" ry="12" fill="${c.snout}"/>
-          <!-- 볼터치 -->
-          <ellipse cx="39" cy="66" rx="6" ry="3.8" fill="${c.cheek}" opacity="0.65"/>
-          <ellipse cx="81" cy="66" rx="6" ry="3.8" fill="${c.cheek}" opacity="0.65"/>
-          <!-- 눈 -->
-          ${eyes}
-          <!-- 코 -->
-          <ellipse cx="60" cy="64" rx="5.2" ry="3.8" fill="${c.nose}"/>
-          <!-- 입 -->
-          ${mouth}
-          <!-- 목줄 & 방울 -->
-          <path d="M38 89 Q60 99 82 89" fill="none" stroke="${c.collar}" stroke-width="6.5" stroke-linecap="round"/>
-          <circle cx="60" cy="95" r="5" fill="#FFE082" stroke="#E0B143" stroke-width="1.2"/>
-        </svg>
-      `;
-    }
-
-    // 7개의 연애 성향 질문 데이터
-    // 각 선택지는 점수 축에 기여:
-    //  express: 직진/표현(A) vs 신중/밀당(B)
-    //  emotion: 감성/공감(A) vs 이성/차분(B)
     const QUESTIONS = [
       {
-        category: "연애 갈등 해결 스타일",
-        dogMood: "curious",
-        dogLine: "서운할 땐 바로 말하는 편이냥… 아니 멍?",
-        title: "연인과 서운한 일이 생겼을 때,<br/>당신의 대처 방식은?",
-        subtitle: "솔직한 내 연애 스타일을 골라보세요",
-        a: { text: "그 자리에서 바로 솔직하게 말하고 대화로 감정을 푼다", icon: "💬", scores: { express: 1, emotion: 1 } },
-        b: { text: "감정을 먼저 추스르고, 혼자 생각할 시간을 가진 뒤 대화한다", icon: "⏰", scores: { express: -1, emotion: -1 } }
+        q: "호감 있는 상대와 연락할 때 내 기본 템포는?",
+        options: [
+          { label: "답장이 빠르고 대화 흐름을 바로 이어가는 편", delta: { tempo: 18, complement: 6, conflict: 8 } },
+          { label: "맥락을 살피며 여유 있게 답하는 편", delta: { tempo: -12, complement: 12, conflict: 10 } },
+          { label: "상대 속도에 맞추되 핵심 위주로 짧게 주고받음", delta: { tempo: 4, complement: 8, conflict: 14 } }
+        ]
       },
       {
-        category: "연락 빈도 & 카톡 스타일",
-        dogMood: "happy",
-        dogLine: "카톡 알림 울리면 꼬리가 흔들린다멍!",
-        title: "연인과 하루 동안<br/>연락하는 이상적인 빈도는?",
-        subtitle: "가장 마음이 편한 연락 템포는?",
-        a: { text: "사소한 일상도 실시간으로 공유하며 자주 연락한다", icon: "📱", scores: { express: 1, emotion: 1 } },
-        b: { text: "각자 할 일에 집중하고, 여유 있을 때 진득하게 연락한다", icon: "☕", scores: { express: -1, emotion: -1 } }
+        q: "상대가 내 말에 살짝 서운해할 때 나는?",
+        options: [
+          { label: "바로 사과하고 풀고 나서 분위기를 환기한다", delta: { tempo: 10, complement: 6, conflict: 18 } },
+          { label: "일단 혼자 정리할 시간을 가진 뒤 차분히 말한다", delta: { tempo: -10, complement: 10, conflict: 4 } },
+          { label: "실용적인 대안이나 다음 약속으로 자연스럽게 넘긴다", delta: { tempo: 6, complement: 14, conflict: 12 } }
+        ]
       },
       {
-        category: "데이트 취향",
-        dogMood: "excited",
-        dogLine: "산책 가자! 아니 데이트 어디 갈까멍?",
-        title: "기다렸던 주말 데이트,<br/>더 끌리는 코스는?",
-        subtitle: "둘이서 보낼 완벽한 하루를 상상해 봐요",
-        a: { text: "핫플 맛집 투어, 전시회 등 에너지 넘치는 바깥 데이트", icon: "🎡", scores: { express: 1, emotion: -1 } },
-        b: { text: "아늑한 집에서 맛있는 음식 먹으며 영화 보는 힐링 데이트", icon: "🛋️", scores: { express: -1, emotion: 1 } }
+        q: "첫 데이트나 만남에서 내가 가장 신경 쓰는 건?",
+        options: [
+          { label: "어색한 정적이 없도록 대화를 이끄는 것", delta: { tempo: 16, complement: 8, conflict: 6 } },
+          { label: "상대의 표정·취향·작은 배려 포인트를 기억하는 것", delta: { tempo: -6, complement: 16, conflict: 8 } },
+          { label: "동선과 예산, 일정이 깔끔하게 맞물리는 것", delta: { tempo: 2, complement: 14, conflict: 16 } }
+        ]
       },
       {
-        category: "질투와 애정 표현",
-        dogMood: "thinking",
-        dogLine: "오~ 질투 났을 때 표정 관리 가능하냐멍?",
-        title: "연인이 이성 친구와<br/>웃으며 대화하는 걸 봤을 때",
-        subtitle: "솔직한 속마음에 더 가까운 쪽은?",
-        a: { text: "“누구야?” 살짝 티를 내며 내 마음을 귀여운 질투로 표현한다", icon: "💗", scores: { express: 1, emotion: 1 } },
-        b: { text: "괜찮은 척쿨하게 넘기지만, 속으로 은근히 신경 쓴다", icon: "🕶️", scores: { express: -1, emotion: -1 } }
+        q: "상대의 호감 신호가 애매할 때 내 반응은?",
+        options: [
+          { label: "직접 물어보거나 내 마음을 먼저 꺼내 확인한다", delta: { tempo: 18, complement: 4, conflict: 10 } },
+          { label: "여러 장면을 복기하며 신중하게 확신을 모은다", delta: { tempo: -14, complement: 12, conflict: 6 } },
+          { label: "기준선을 지켜 두고 행동이 일관적인지 본다", delta: { tempo: -4, complement: 10, conflict: 16 } }
+        ]
       },
       {
-        category: "호감 표현 방식",
-        dogMood: "happy",
-        dogLine: "좋아하는 사람 앞에선 꼬리가 안 멈춘다멍!",
-        title: "마음에 드는 사람이 생겼을 때<br/>나의 행동은?",
-        subtitle: "썸 탈 때의 나의 모습을 떠올려 봐요",
-        a: { text: "먼저 연락하고 약속을 잡으며 호감을 확실하게 직진 표현!", icon: "💘", scores: { express: 1, emotion: -1 } },
-        b: { text: "상대의 반응을 살피며 은근히 신호를 주고 천천히 다가간다", icon: "🌙", scores: { express: -1, emotion: 1 } }
+        q: "일상에서 내가 가장 자주 듣는 칭찬에 가까운 쪽은?",
+        options: [
+          { label: "같이 있으면 텐션이 살고 고민이 줄어든다", delta: { tempo: 14, complement: 12, conflict: 8 } },
+          { label: "말하지 않아도 내 마음을 제일 잘 알아준다", delta: { tempo: -8, complement: 18, conflict: 10 } },
+          { label: "현실적이고 믿음직해서 기댈 수 있다", delta: { tempo: 4, complement: 14, conflict: 16 } }
+        ]
       },
       {
-        category: "위로 & 공감 스타일",
-        dogMood: "curious",
-        dogLine: "친구가 속상해할 땐 어떻게 해주냐멍?",
-        title: "연인이 회사/학교에서<br/>힘든 일이 있었다고 말할 때",
-        subtitle: "내가 무의식중에 먼저 하는 말은?",
-        a: { text: "“많이 속상했겠다…” 감정을 먼저 꼭 안아주며 공감한다", icon: "🫂", scores: { express: 0, emotion: 1 } },
-        b: { text: "“그래서 어떻게 됐어?” 상황을 정리하고 해결책을 함께 찾는다", icon: "🧩", scores: { express: 0, emotion: -1 } }
-      },
-      {
-        category: "기념일 & 서프라이즈",
-        dogMood: "excited",
-        dogLine: "마지막 질문이다멍! 선물 준비 끝났냐멍?",
-        title: "연인과의 특별한 기념일,<br/>더 중요하게 생각하는 것은?",
-        subtitle: "둘만의 추억을 채우는 방식은?",
-        a: { text: "손편지, 꽃, 서프라이즈 이벤트 등 감성 넘치는 진심", icon: "💐", scores: { express: 1, emotion: 1 } },
-        b: { text: "서로에게 꼭 필요한 실용적인 선물과 알찬 계획", icon: "🎁", scores: { express: -1, emotion: -1 } }
+        q: "관계가 깊어질수록 내가 경계하는 순간은?",
+        options: [
+          { label: "답답하게 질질 끌며 확답을 미루는 상황", delta: { tempo: 12, complement: 6, conflict: 4 } },
+          { label: "내 배려가 당연시되거나 감정이 과소평가되는 상황", delta: { tempo: -6, complement: 12, conflict: 8 } },
+          { label: "기준이 흔들리거나 약속이 반복해서 어긋나는 상황", delta: { tempo: 0, complement: 8, conflict: 18 } }
+        ]
       }
     ];
 
-    // 4가지 강아지 연애 유형 결과
-    const RESULTS = {
-      golden: {
-        code: "EXPRESSIVE · EMOTIONAL",
-        sub: "사랑이 넘치는 대형견 에너지",
-        title: "직진 해바라기<br/>골든리트리버형",
-        palette: "golden",
-        tags: ["#직진표현", "#다정다감", "#애정폭발"],
-        desc: "좋아하면 온몸과 말투로 티가 나는 솔직하고 따뜻한 사랑꾼이에요. 연인의 기분을 누구보다 빠르게 알아차리고 아낌없이 애정을 쏟기 때문에, 곁에 있는 사람을 세상에서 가장 소중한 존재로 만들어 줘요.",
-        strength: "솔직한 표현력과 뛰어난 공감 능력으로 갈등을 오래 끌지 않고 사랑을 키워요.",
-        caution: "상대의 반응이 조금만 미지근해도 금방 서운해질 수 있으니 가끔은 여유를 가져보세요.",
-        match: "듬직한 츤데레 허스키형"
+    const TYPES = {
+      다정현실가: {
+        profile: { tempo: 72, complement: 84, conflict: 86 },
+        bestMatch: "여유계획가",
+        matchScores: { tempo: 88, complement: 90, conflict: 86 },
+        headline: "현실 감각과 따뜻한 배려를 함께 지닌 안정형",
+        keywords: ["현실 배려", "약속 신뢰", "차분한 온기"],
+        snapshot: "말뿐인 약속보다 행동으로 증명하는 편이라, 장기 관계에서 가장 믿음을 주는 유형이에요.",
+        tease: "생활 리듬을 존중해주며 과열된 감정을 차분히 정리해 주는 조합이에요.",
+        whyAttracted: "현실적인 기준을 이해해 주고 감정 소모 없이 일상을 맞춰줘요.",
+        frictionPoint: "둘 다 신중하게 재다 보면 첫 고백이나 결정 타이밍이 늦어질 수 있어요.",
+        firstMessage: "“이번 주에 평점 괜찮은 카페 하나 저장해 뒀는데, 시간 맞을 때 같이 가볼래요?”",
+        playbook: {
+          signal: "“오늘 일정 중에 너 생각나는 순간이 있었어”처럼 짧은 현실 멘트가 잘 먹혀요.",
+          pacing: "완벽한 타이밍을 기다리기보다 가벼운 2차 약속을 먼저 열어두세요.",
+          date: "동선과 만족도가 안정적이라 두 번째 만남부터 신뢰가 급상승해요."
+        },
+        flaws: [
+          { title: "호감 초반의 신중한 거리두기", misunderstanding: "실속을 챙기려다 보니 상대에겐 계산적이거나 무덤덤하게 보일 수 있어요.", defenseIntent: "가벼운 만남으로 상처받는 걸 피하려는 자기보호예요.", bufferAction: "“조심스러운 편이라 천천히 알아가는 중이에요”라고 한 줄만 밝혀 주세요." },
+          { title: "배려 우선으로 인한 감정 후순위화", misunderstanding: "상대 조건을 맞추다 지치면 갑자기 말이 줄어들어 오해를 부릅니다.", defenseIntent: "갈등을 키우지 않으려 내 피로를 뒤로 미루는 습관이에요.", bufferAction: "원하는 메뉴나 시간대 한 가지를 먼저 말해 기준을 공유하세요." },
+          { title: "기준 미달 시 조용한 철수", misunderstanding: "이유를 길게 설명하지 않고 거리를 좁히면 상대는 당황해요.", defenseIntent: "소모적인 설득보다 깔끔한 정리를 택하는 성향이에요.", bufferAction: "불편한 지점이 생기면 감정이 식기 전에 1문장으로 짚어 보세요." }
+        ]
       },
-      shiba: {
-        code: "EXPRESSIVE · RATIONAL",
-        sub: "매력 만점 밀당의 고수",
-        title: "밀당 천재<br/>시바견형",
-        palette: "shiba",
-        tags: ["#매력부자", "#쿨한직진", "#자기주관뚜렷"],
-        desc: "좋아하는 마음은 확실히 표현하면서도 나만의 선과 페이스를 절대 잃지 않는 타입이에요. 애교와 시크함을 자유자재로 오가며 상대방을 궁금하게 만드는 타고난 연애 고수랍니다.",
-        strength: "독립적이고 건강한 연애를 추구해서 오래 만나도 지치지 않고 설렘이 유지돼요.",
-        caution: "가끔 너무 쿨해 보여서 상대가 내 진심을 헷갈려할 수 있어요. 확신을 한 스푼 더해 보세요.",
-        match: "섬세한 감성 말티즈형"
+      섬세관찰자: {
+        profile: { tempo: 42, complement: 92, conflict: 76 },
+        bestMatch: "직진온도계",
+        matchScores: { tempo: 82, complement: 94, conflict: 84 },
+        headline: "분위기와 디테일을 먼저 읽는 신중한 관찰형",
+        keywords: ["배려 디테일", "경청 능력", "은근한 다정함"],
+        snapshot: "상대가 무심코 흘린 취향이나 말투 변화를 잘 기억해, 시간이 지날수록 호감이 깊어지는 타입이에요.",
+        tease: "밀당 대신 표현이 분명해서, 혼자 고민할 시간을 확 줄여주는 조합이에요.",
+        whyAttracted: "눈치 보게 만들지 않고 호감 신호를 솔직하게 전달해 안도감을 줘요.",
+        frictionPoint: "템포 차이가 커지면 한쪽은 재촉받는 느낌을, 다른 쪽은 답답함을 느낄 수 있어요.",
+        firstMessage: "“저번에 말한 곳 가봤는데 괜찮더라고요. 주말에 편하게 커피 한 잔 어때요?”",
+        playbook: {
+          signal: "큰 표현보다 “이거 보니까 생각났어요” 같은 일상 공유가 효과적이에요.",
+          pacing: "연락 횟수보다 만남 때의 집중도를 높이면 진중함으로 전환돼요.",
+          date: "취향을 기억해 동선을 짜는 센스가 2~3번째 만남에서 빛나요."
+        },
+        flaws: [
+          { title: "호감 초반의 안전거리 확보", misunderstanding: "리액션이 차분해 ‘나한테 관심 없나?’로 읽히기 쉬워요.", defenseIntent: "감정을 너무 빨리 열었다가 실망하지 않으려는 방어예요.", bufferAction: "답장이 늦어질 때 “오늘 바빠서 이따 길게 답할게요” 한 줄만 먼저 보내 보세요." },
+          { title: "서운함 누적 후 급격한 정리", misunderstanding: "평소엔 잘 맞춰주다 갑자기 태도가 식으면 상대가 당황해요.", defenseIntent: "갈등을 피하려 작은 불편함을 혼자 삼키는 습관이에요.", bufferAction: "“그 말은 살짝 아쉽더라”처럼 가벼운 1문장으로 바로 공유하세요." },
+          { title: "과한 시뮬레이션으로 인한 선긋기", misunderstanding: "작은 변수에도 마음을 빨리 닫는 것처럼 보일 수 있어요.", defenseIntent: "관계 실패 확률을 줄여 에너지를 아끼려는 성향이에요.", bufferAction: "결정적 가치관 충돌이 아니라면 판단을 2주만 유예해 보세요." }
+        ]
       },
-      maltese: {
-        code: "CAUTIOUS · EMOTIONAL",
-        sub: "포근하고 섬세한 로맨티스트",
-        title: "섬세한 감성<br/>말티즈형",
-        palette: "maltese",
-        tags: ["#감성충만", "#세심한배려", "#깊은유대"],
-        desc: "겉으로는 수줍고 조용해 보이지만, 속에는 깊은 애정과 따뜻한 감성이 가득해요. 작은 기념일이나 사소한 말 한마디도 놓치지 않고 기억해 주는 다정한 연인 타입이에요.",
-        strength: "상대의 마음을 세심하게 헤아리고 편안한 안식처가 되어 주는 힘이 있어요.",
-        caution: "서운함을 혼자 삭이다가 한꺼번에 터질 수 있어요. 작은 감정이라도 조금씩 말해 보세요.",
-        match: "밀당 천재 시바견형"
+      직진온도계: {
+        profile: { tempo: 92, complement: 74, conflict: 78 },
+        bestMatch: "섬세관찰자",
+        matchScores: { tempo: 82, complement: 92, conflict: 86 },
+        headline: "호감이 생기면 템포를 숨기지 않는 솔직한 표현형",
+        keywords: ["명확한 호감", "추진력", "분위기 리드"],
+        snapshot: "밀당 없이 마음을 표현해 초반 어색함을 빠르게 허물고 관계에 탄력을 붙이는 타입이에요.",
+        tease: "빠른 템포를 부드럽게 받아주며 놓치기 쉬운 디테일까지 채워주는 조합이에요.",
+        whyAttracted: "표현을 섬세하게 기억해 주고 진지하게 반응해 줘서 에너지가 헛돌지 않아요.",
+        frictionPoint: "확답을 빨리 듣고 싶어 할 때 상대가 한 템포 쉬어가면 조급함이 생길 수 있어요.",
+        firstMessage: "“요즘 제일 자주 찾아보는 콘텐츠가 뭐예요? 취향 좀 궁금해서요.”",
+        playbook: {
+          signal: "칭찬 빈도보다 ‘왜 좋았는지’ 구체적 이유 하나를 붙이면 진정성이 배가돼요.",
+          pacing: "질문 2개에 답 1개 비율로 상대가 말할 공간을 열어두세요.",
+          date: "결정 장애가 적어 데이트 흐름이 매끄럽고 어색한 정적이 적어요."
+        },
+        flaws: [
+          { title: "초반 템포 과속", misunderstanding: "진심이어도 너무 빨리 다가오면 ‘누구한테나 저러나?’라는 경계심을 부를 수 있어요.", defenseIntent: "애매한 상태를 오래 두고 싶지 않은 솔직함이에요.", bufferAction: "호감 멘트 직후 “부담스러우면 편하게 말해줘요”로 여백을 주세요." },
+          { title: "기다림 부족으로 인한 텐션 급락", misunderstanding: "답장이 늦으면 급격히 식어 보여 상대가 롤러코스터를 타게 돼요.", defenseIntent: "혼자 추측하며 에너지를 소모하기 싫은 방어예요.", bufferAction: "확답을 재촉하기보다 “이번 주 중 편한 날 알려줘”로 옵션을 열어두세요." },
+          { title: "직설적 피드백의 날카로움", misunderstanding: "악의가 없어도 단도직입적인 말이 평가처럼 들릴 수 있어요.", defenseIntent: "오해를 빨리 없애려는 효율 지향 성향이에요.", bufferAction: "지적 전에 “내 기준으론 이런 뜻이었어”라는 전제를 붙여 보세요." }
+        ]
       },
-      husky: {
-        code: "CAUTIOUS · RATIONAL",
-        sub: "묵직하게 곁을 지키는 수호천사",
-        title: "듬직한 츤데레<br/>허스키형",
-        palette: "husky",
-        tags: ["#겉바속촉", "#신뢰감최고", "#현실적배려"],
-        desc: "말보다 행동으로 진심을 보여주는 믿음직한 타입이에요. 감정 기복이 크지 않고 침착해서, 연인이 흔들릴 때 가장 든든하게 버팀목이 되어 줘요. 친해지면 의외의 귀여운 반전 매력도 폭발!",
-        strength: "한 번 마음을 주면 변함없이 깊은 신뢰와 안정감을 주는 최고의 파트너예요.",
-        caution: "표현이 적어 무심해 보일 수 있어요. 하루에 한 번이라도 따뜻한 애정 표현을 연습해 보세요.",
-        match: "직진 해바라기 골든리트리버형"
+      여유계획가: {
+        profile: { tempo: 66, complement: 82, conflict: 88 },
+        bestMatch: "다정현실가",
+        matchScores: { tempo: 88, complement: 86, conflict: 88 },
+        headline: "리듬과 균형을 지키며 관계를 오래 끌고 가는 조율형",
+        keywords: ["안정 리듬", "갈등 완화", "균형 감각"],
+        snapshot: "감정이 요동칠 때도 한 걸음 물러나 판을 읽고, 함께 지내기 편한 루틴을 만들어 줘요.",
+        tease: "일정·생활 리듬이 맞고 실속 있는 대화로 안정감을 만드는 조합이에요.",
+        whyAttracted: "과한 감정 싸움 대신 현실적인 타협점을 빠르게 찾아줘요.",
+        frictionPoint: "둘 다 무난함을 추구하다 보면 설렘의 스파크가 약해질 수 있어요.",
+        firstMessage: "“주말에 산책하거나 조용히 밥 먹기 좋은 곳 하나 있는데 같이 갈래요?”",
+        playbook: {
+          signal: "일상 속 소소한 취향 공유와 일정 제안이 가장 자연스럽게 통해요.",
+          pacing: "안정감 위에 작은 이벤트(새 맛집·전시)를 한 스푼 얹어 보세요.",
+          date: "피로도가 낮은 코스 구성으로 데이트 후 여운이 길어요."
+        },
+        flaws: [
+          { title: "무난함 뒤에 숨은 무심함", misunderstanding: "갈등을 피하려다 보니 ‘나한테 진짜 마음이 있나?’라는 의심을 줄 수 있어요.", defenseIntent: "상대를 압박하지 않으려는 배려의 과잉이에요.", bufferAction: "좋았던 포인트 한 가지를 구체적으로 짚어 표현해 보세요." },
+          { title: "결정 회피로 인한 주도권 공백", misunderstanding: "“다 좋아”가 반복되면 상대가 혼자 기획 책임을 지는 느낌을 받아요.", defenseIntent: "상대 취향을 존중하려는 태도예요.", bufferAction: "“A랑 B 중에 나는 A가 더 끌려”처럼 2지선다로 의견을 내세요." },
+          { title: "감정 표현의 지연", misunderstanding: "문제가 생겨도 나중에 정리해서 말하려다 타이밍을 놓칩니다.", defenseIntent: "미성숙한 감정 노출을 피하려는 습관이에요.", bufferAction: "“지금은 정리 중인데 내일 꼭 얘기하자”로 시점을 고정하세요." }
+        ]
+      },
+      명랑공감러: {
+        profile: { tempo: 84, complement: 86, conflict: 72 },
+        bestMatch: "차분기준가",
+        matchScores: { tempo: 80, complement: 91, conflict: 85 },
+        headline: "표정과 공감으로 주변 공기를 밝히는 소통형",
+        keywords: ["공감 반응", "분위기 메이커", "유연한 소통"],
+        snapshot: "상대의 이야기에 빠르게 반응하고 감정의 결을 살려 주어, 첫 만남부터 벽을 낮춰요.",
+        tease: "텐션을 과하게 증폭하지 않고 중심축을 잡아 주는 조합이에요.",
+        whyAttracted: "경직된 분위기를 자연스럽게 풀어 주고 감정을 환기해 줘요.",
+        frictionPoint: "한쪽은 가벼운 농담으로 넘기고 싶고 다른 쪽은 진지한 확인을 원할 수 있어요.",
+        firstMessage: "“요즘 제일 웃겼던 에피소드 하나만 풀어줘. 내 기분 전환용으로!”",
+        playbook: {
+          signal: "웃음 포인트 공유 뒤에 짧은 진심 한 줄을 붙이면 매력이 깊어져요.",
+          pacing: "대화 속도를 살짝 늦추고 상대가 말할 틈을 2초만 더 주세요.",
+          date: "분위기 전환이 빨라 예상치 못한 변수에도 당황하지 않아요."
+        },
+        flaws: [
+          { title: "밝음 뒤에 가려진 진지함 부족 오해", misunderstanding: "늘 유쾌하다 보니 고백이나 고민도 가볍게 넘기는 사람처럼 보일 수 있어요.", defenseIntent: "무거운 분위기로 상대에게 부담을 주지 않으려는 습관이에요.", bufferAction: "진심이 담긴 말 전엔 “이건 진짜 내 얘기인데”라고 신호를 주세요." },
+          { title: "과한 감정 동기화 피로", misunderstanding: "상대 기분에 맞춰주다 스스로 방전되면 급격히 조용해져요.", defenseIntent: "관계의 온도를 맞추려 에너지를 과투자한 결과예요.", bufferAction: "연속 만남 대신 혼자 충전하는 시간을 미리 확보하세요." },
+          { title: "갈등 회피성 농담", misunderstanding: "서운한 상황에서도 웃음으로 덮어 버려 핵심이 해결되지 않아요.", defenseIntent: "분위기가 깨지는 걸 두려워하는 방어예요.", bufferAction: "농담을 멈추고 “사실 조금 섭섭했어”라고 짧게 말해 보세요." }
+        ]
+      },
+      차분기준가: {
+        profile: { tempo: 48, complement: 78, conflict: 90 },
+        bestMatch: "명랑공감러",
+        matchScores: { tempo: 80, complement: 90, conflict: 84 },
+        headline: "흔들리지 않는 기준과 침착함으로 중심을 잡는 타입",
+        keywords: ["자기 기준", "침착한 대응", "일관성"],
+        snapshot: "감정 기복에 휘둘리지 않고 태도가 일관되어, 시간이 갈수록 ‘어른스럽다’는 평가를 받아요.",
+        tease: "경직된 분위기를 자연스럽게 풀어 주는 정서적 환기 조합이에요.",
+        whyAttracted: "불안정한 상황에서도 기준을 잃지 않아 심리적 안전지대가 돼요.",
+        frictionPoint: "기준이 명확한 만큼 타협이 필요한 순간에 고집처럼 읽힐 수 있어요.",
+        firstMessage: "“요즘 주말엔 주로 어떻게 보내? 취향 맞는 곳 있으면 추천해 줘.”",
+        playbook: {
+          signal: "원칙을 고수하기보다 “너랑이면 이 부분도 맞춰볼 수 있어” 같은 예외를 보여주세요.",
+          pacing: "침묵을 두려워하지 않되, 상대가 불안해하지 않게 짧은 안부를 섞어 주세요.",
+          date: "예측 가능한 안정감으로 장기 연애의 토대를 단단히 만들어요."
+        },
+        flaws: [
+          { title: "완벽한 기준으로 인한 진입장벽", misunderstanding: "상대가 ‘실수하면 바로 탈락할 것 같다’며 긴장할 수 있어요.", defenseIntent: "스스로를 지키는 기준이 높을 뿐 상대를 시험하려는 건 아니에요.", bufferAction: "초반엔 “나도 실수 많이 해” 같은 허당기 한 가지를 보여 주세요." },
+          { title: "감정 표현의 절제", misunderstanding: "차분함이 냉담함으로 번역되어 서운함을 키울 수 있어요.", defenseIntent: "과장된 표현을 어색해하는 성향이에요.", bufferAction: "“좋다” 대신 “오늘 꽤 오래 기억날 것 같아”로 온도를 올려 보세요." },
+          { title: "타협 지연", misunderstanding: "논리적으로 옳은 말을 하려다 상대의 감정적 요구를 놓칩니다.", defenseIntent: "갈등을 합리적으로 풀려는 의도예요.", bufferAction: "해결책 전에 공감 한 문장을 먼저 배치하세요." }
+        ]
+      },
+      깊은사색가: {
+        profile: { tempo: 36, complement: 88, conflict: 70 },
+        bestMatch: "담백실행가",
+        matchScores: { tempo: 84, complement: 89, conflict: 82 },
+        headline: "맥락과 의미를 깊이 파고드는 내면 탐구형",
+        keywords: ["깊은 대화", "통찰력", "진정성"],
+        snapshot: "피상적인 스몰토크보다 가치관과 내면의 결을 나누는 대화에서 압도적인 매력을 발휘해요.",
+        tease: "생각이 길어질 때 과분석 대신 가벼운 행동으로 전환해 주는 조합이에요.",
+        whyAttracted: "머릿속이 복잡해질 때 현실적인 한 걸음으로 끌어내 줘요.",
+        frictionPoint: "한쪽은 행동으로 풀고 싶고 다른 쪽은 의미를 끝까지 확인하려 할 수 있어요.",
+        firstMessage: "“요즘 마음이 제일 오래 머무는 주제나 책·영화가 있어?”",
+        playbook: {
+          signal: "긴 분석보다 “네 생각이 궁금해” 같은 열린 질문이 호감을 끌어요.",
+          pacing: "생각이 길어질수록 ‘지금 당장 할 수 있는 작은 행동’ 하나로 줄여 보세요.",
+          date: "조용한 공간에서의 대화가 깊어지며 유대감이 빠르게 쌓여요."
+        },
+        flaws: [
+          { title: "과분석으로 인한 타이밍 놓침", misunderstanding: "신중히 따지다 보니 표현이 늦어져 상대가 마음을 접을 수 있어요.", defenseIntent: "후회 없는 선택을 하려는 신중함이에요.", bufferAction: "확신이 70%만 차도 가벼운 호감 표현을 먼저 던져 보세요." },
+          { title: "내면 동굴 진입", misunderstanding: "고민이 생기면 연락이 뚝 끊겨 잠수 이별로 오해받기 쉬워요.", defenseIntent: "혼자 정리해야 회복되는 성향이에요.", bufferAction: "“지금 생각 정리 중이라 내일 연락할게”로 예고해 주세요." },
+          { title: "현실 디테일 누락", misunderstanding: "큰 그림에 집중하다 시간·약속 같은 실무적 부분을 놓칠 수 있어요.", defenseIntent: "관념적 몰입이 큰 편이에요.", bufferAction: "알림·메모를 활용해 기본 약속만이라도 정확히 지켜 주세요." }
+        ]
+      },
+      담백실행가: {
+        profile: { tempo: 76, complement: 76, conflict: 84 },
+        bestMatch: "깊은사색가",
+        matchScores: { tempo: 84, complement: 85, conflict: 86 },
+        headline: "군더더기 없이 행동과 결과로 보여주는 실용형",
+        keywords: ["담백한 직진", "실행력", "쿨한 여유"],
+        snapshot: "복잡한 말보다 자연스러운 만남과 행동으로 관계를 진전시켜, 부담 없는 매력을 줘요.",
+        tease: "놓치기 쉬운 감정 맥락을 짚어 주며 관계 깊이를 보완하는 조합이에요.",
+        whyAttracted: "행동이 빠른 만큼 놓치기 쉬운 감정의 결을 세심하게 채워 줘요.",
+        frictionPoint: "표현이 담백해 상대가 ‘나한테 애정이 식었나?’라고 불안해할 수 있어요.",
+        firstMessage: "“이번 주 목요일 저녁 시간 돼? 가볍게 저녁 먹자.”",
+        playbook: {
+          signal: "행동 뒤에 짧은 감정 라벨(“너랑 있어서 편했어”)을 붙이면 효과가 커요.",
+          pacing: "빠른 실행력을 유지하되 상대의 감정 확인 질문엔 시간을 내주세요.",
+          date: "군더더기 없는 진행으로 만나기 편한 사람이라는 인상을 줘요."
+        },
+        flaws: [
+          { title: "과도한 담백함으로 인한 서운함 유발", misunderstanding: "“했잖아”로 끝내면 상대는 애정 확인이 부족하다고 느껴요.", defenseIntent: "꾸밈없는 진심을 믿는 편이에요.", bufferAction: "행동과 함께 “신경 쓰여서 해봤어” 한 줄을 덧붙여 보세요." },
+          { title: "감정 맥락 스킵", misunderstanding: "문제 해결에만 집중해 상대의 억울함이나 서운함을 건너뛸 수 있어요.", defenseIntent: "빠르게 상황을 수습하려는 성향이에요.", bufferAction: "해결책 전에 “그 상황이면 속상했겠다”부터 말해 보세요." },
+          { title: "거리 조절의 급격함", misunderstanding: "바쁠 때 연락 빈도가 확 줄어들어 온도 차가 크게 느껴져요.", defenseIntent: "일과 연애를 분리해 집중하는 습관이에요.", bufferAction: "바쁜 기간엔 짧은 사진이나 안부 한 줄로 연결고리를 유지하세요." }
+        ]
       }
     };
 
-    // 상태 변수
-    let currentIndex = 0;
-    let answers = []; // ['a' | 'b']
-    let isTransitioning = false;
+    let currentIdx = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+    let currentResultKey = "섬세관찰자";
+    let isUnlocked = false;
 
-    // DOM 참조
-    const screens = {
-      intro: document.getElementById("screen-intro"),
-      question: document.getElementById("screen-question"),
-      loading: document.getElementById("screen-loading"),
-      result: document.getElementById("screen-result")
-    };
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const qCounter = document.getElementById("qCounter");
+    const progressFill = document.getElementById("progressFill");
+    const qTitle = document.getElementById("qTitle");
+    const choiceList = document.getElementById("choiceList");
+    const prevBtn = document.getElementById("prevBtn");
 
-    const introDog = document.getElementById("intro-dog");
-    const loadingDog = document.getElementById("loading-dog");
-    const qDogAvatar = document.getElementById("q-dog-avatar");
-    const qDogLine = document.getElementById("q-dog-line");
-    const qCounter = document.getElementById("q-counter");
-    const qCategory = document.getElementById("q-category");
-    const qTitle = document.getElementById("q-title");
-    const qSubtitle = document.getElementById("q-subtitle");
-    const choiceABtn = document.getElementById("btn-choice-a");
-    const choiceBBtn = document.getElementById("btn-choice-b");
-    const choiceAText = document.getElementById("choice-a-text");
-    const choiceBText = document.getElementById("choice-b-text");
-    const choiceAIcon = document.getElementById("choice-a-icon");
-    const choiceBIcon = document.getElementById("choice-b-icon");
-    const progressFill = document.getElementById("progress-fill");
-    const progressHeart = document.getElementById("progress-heart");
-    const toastEl = document.getElementById("toast");
+    function renderQuestion() {
+      const item = QUESTIONS[currentIdx];
+      qCounter.textContent = `${currentIdx + 1} / ${QUESTIONS.length}`;
+      progressFill.style.width = `${((currentIdx + 1) / QUESTIONS.length) * 100}%`;
+      qTitle.textContent = item.q;
+      prevBtn.classList.toggle("hidden", currentIdx === 0);
 
-    // 초기 강아지 렌더
-    introDog.innerHTML = renderDogSVG({ mood: "happy", palette: "cream" });
-    loadingDog.innerHTML = renderDogSVG({ mood: "curious", palette: "cream" });
-
-    // 화면 전환
-    function showScreen(name) {
-      Object.values(screens).forEach((s) => s.classList.remove("active"));
-      screens[name].classList.add("active");
+      choiceList.innerHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = opt.label;
+        btn.addEventListener("click", () => {
+          answers[currentIdx] = optIdx;
+          if (currentIdx < QUESTIONS.length - 1) {
+            currentIdx += 1;
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        });
+        choiceList.appendChild(btn);
+      });
     }
 
-    // 토스트 표시
-    let toastTimer;
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    function clamp(val) {
+      return Math.max(20, Math.min(98, Math.round(val)));
     }
 
-    // 질문 렌더링
-    function renderQuestion(index) {
-      const q = QUESTIONS[index];
-      const total = QUESTIONS.length;
-      const pct = Math.round(((index + 1) / total) * 100);
+    function computeScores() {
+      let tempo = 50, complement = 50, conflict = 50;
+      answers.forEach((optIdx, qIdx) => {
+        const chosen = QUESTIONS[qIdx].options[optIdx ?? 0];
+        tempo += chosen.delta.tempo;
+        complement += chosen.delta.complement;
+        conflict += chosen.delta.conflict;
+      });
+      return { tempo: clamp(tempo), complement: clamp(complement), conflict: clamp(conflict) };
+    }
 
-      qCounter.innerHTML = `Q. ${String(index + 1).padStart(2, "0")} <span class="text-[#a08b8b] font-semibold">/ ${String(total).padStart(2, "0")}</span>`;
-      progressFill.style.width = `${pct}%`;
-      progressHeart.style.left = `${pct}%`;
+    function detectType(scores) {
+      let bestKey = "섬세관찰자", bestDist = Infinity;
+      Object.entries(TYPES).forEach(([key, val]) => {
+        const dT = (scores.tempo - val.profile.tempo) * WEIGHTS.tempo;
+        const dC = (scores.complement - val.profile.complement) * WEIGHTS.complement;
+        const dF = (scores.conflict - val.profile.conflict) * WEIGHTS.conflict;
+        const dist = Math.sqrt(dT * dT + dC * dC + dF * dF);
+        if (dist < bestDist) { bestDist = dist; bestKey = key; }
+      });
+      return bestKey;
+    }
 
-      qCategory.textContent = q.category;
-      qTitle.innerHTML = q.title;
-      qSubtitle.textContent = q.subtitle;
+    function calcMatchScore(ms) {
+      return (ms.tempo * WEIGHTS.tempo + ms.complement * WEIGHTS.complement + ms.conflict * WEIGHTS.conflict).toFixed(1);
+    }
 
-      qDogAvatar.innerHTML = renderDogSVG({ mood: q.dogMood, palette: "cream" });
-      qDogAvatar.classList.remove("dog-happy");
-      qDogLine.textContent = q.dogLine;
+    function drawShareCard() {
+      const canvas = document.getElementById("shareCanvas");
+      const ctx = canvas.getContext("2d");
+      const data = TYPES[currentResultKey];
+      const matchLabel = isUnlocked ? `${data.bestMatch} 유형` : "****유형";
 
-      choiceAText.textContent = q.a.text;
-      choiceAIcon.textContent = q.a.icon;
-      choiceBText.textContent = q.b.text;
-      choiceBIcon.textContent = q.b.icon;
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, "#18181b");
+      grad.addColorStop(0.55, "#27272a");
+      grad.addColorStop(1, "#881337");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
 
-      // 이전 선택 상태 초기화
-      [choiceABtn, choiceBBtn].forEach((btn) => {
-        btn.classList.remove("selected", "dimmed");
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.beginPath();
+      ctx.roundRect(72, 140, 936, 1620, 48);
+      ctx.fill();
+
+      ctx.fillStyle = "#fda4af";
+      ctx.font = "700 32px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      ctx.fillText("성향·관계 인사이트 리포트", 132, 255);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 112px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      ctx.fillText(currentResultKey, 132, 415);
+
+      ctx.fillStyle = "#e4e4e7";
+      ctx.font = "500 38px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      ctx.fillText(data.headline, 132, 495);
+
+      let x = 132;
+      ctx.font = "600 30px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      data.keywords.forEach((kw) => {
+        const text = `#${kw}`;
+        const w = ctx.measureText(text).width + 48;
+        ctx.fillStyle = "rgba(255,255,255,0.14)";
+        ctx.beginPath();
+        ctx.roundRect(x, 560, w, 68, 20);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(text, x + 24, 605);
+        x += w + 18;
       });
 
-      // 질문 카드 부드러운 재등장
-      const card = document.getElementById("question-card");
-      card.style.animation = "none";
-      void card.offsetWidth;
-      card.style.animation = "fadeSlideIn 0.28s ease forwards";
+      ctx.fillStyle = "rgba(255,241,242,0.96)";
+      ctx.beginPath();
+      ctx.roundRect(132, 730, 816, 360, 36);
+      ctx.fill();
+
+      ctx.fillStyle = "#be123c";
+      ctx.font = "700 32px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      ctx.fillText("WELL-MATCHED TYPE", 180, 810);
+
+      ctx.fillStyle = "#18181b";
+      ctx.font = "700 46px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      ctx.fillText("나와 잘 맞는 유형은", 180, 895);
+
+      ctx.fillStyle = "#e11d48";
+      ctx.font = "800 68px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      ctx.fillText(`${matchLabel}이에요.`, 180, 995);
+
+      ctx.fillStyle = "#f4f4f5";
+      ctx.font = "500 36px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      wrapCanvasText(ctx, `“${data.snapshot}”`, 132, 1210, 816, 56);
+
+      ctx.fillStyle = "rgba(255,255,255,0.65)";
+      ctx.font = "400 26px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+      ctx.fillText("※ 공인·임상 심리검사가 아닌 자체 기준 참고용 콘텐츠입니다.", 132, 1685);
+
+      const url = canvas.toDataURL("image/png");
+      document.getElementById("shareImg").src = url;
+      return url;
     }
 
-    // 답변 선택 -> 짧은 리액션 후 자동 다음 질문 전환
-    function handleSelect(choice) {
-      if (isTransitioning) return;
-      isTransitioning = true;
-
-      answers[currentIndex] = choice;
-
-      const selectedBtn = choice === "a" ? choiceABtn : choiceBBtn;
-      const otherBtn = choice === "a" ? choiceBBtn : choiceABtn;
-
-      selectedBtn.classList.add("selected");
-      otherBtn.classList.add("dimmed");
-
-      // 멍박사 기분 좋은 리액션
-      const reactions = ["오~ 의외다멍! 좋다멍!", "헤헤, 메모 완료다멍! 🐾", "역시 솔직해서 최고다멍!", "흥미진진하다멍!"];
-      qDogAvatar.innerHTML = renderDogSVG({ mood: "excited", palette: "cream" });
-      qDogAvatar.classList.add("dog-happy");
-      qDogLine.textContent = reactions[currentIndex % reactions.length];
-
-      setTimeout(() => {
-        if (currentIndex < QUESTIONS.length - 1) {
-          currentIndex += 1;
-          renderQuestion(currentIndex);
-          isTransitioning = false;
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, curY);
+          line = words[i] + " ";
+          curY += lineHeight;
         } else {
-          showLoadingAndResult();
+          line = test;
         }
-      }, 450);
-    }
-
-    // 점수 계산 및 결과 반환
-    function calculateResultKey() {
-      let express = 0;
-      let emotion = 0;
-
-      answers.forEach((ans, idx) => {
-        const score = QUESTIONS[idx][ans].scores;
-        express += score.express;
-        emotion += score.emotion;
-      });
-
-      if (express >= 0 && emotion >= 0) return "golden";
-      if (express >= 0 && emotion < 0) return "shiba";
-      if (express < 0 && emotion >= 0) return "maltese";
-      return "husky";
-    }
-
-    // 로딩 후 결과 화면 표시
-    function showLoadingAndResult() {
-      showScreen("loading");
-      const bar = document.getElementById("loading-bar");
-      bar.style.width = "10%";
-      requestAnimationFrame(() => {
-        setTimeout(() => { bar.style.width = "100%"; }, 80);
-      });
-
-      setTimeout(() => {
-        const key = calculateResultKey();
-        const r = RESULTS[key];
-
-        document.getElementById("result-code").textContent = r.code;
-        document.getElementById("result-sub").textContent = r.sub;
-        document.getElementById("result-title").innerHTML = r.title;
-        document.getElementById("result-dog").innerHTML = renderDogSVG({ mood: "excited", palette: r.palette });
-        document.getElementById("result-desc").textContent = r.desc;
-        document.getElementById("result-strength").textContent = r.strength;
-        document.getElementById("result-caution").textContent = r.caution;
-        document.getElementById("result-match").textContent = r.match;
-
-        const tagsWrap = document.getElementById("result-tags");
-        tagsWrap.innerHTML = r.tags
-          .map((t) => `<span class="px-3 py-1 rounded-full bg-[#fff1f4] text-[#d95b74] text-xs font-bold">${t}</span>`)
-          .join("");
-
-        showScreen("result");
-        isTransitioning = false;
-      }, 1750);
-    }
-
-    // 링크 복사 (iFrame 호환)
-    function copyLink() {
-      const url = window.location.href;
-      const temp = document.createElement("textarea");
-      temp.value = url;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand("copy");
-        showToast("링크가 복사되었다멍! 친구에게 공유해 봐!");
-      } catch (e) {
-        showToast("주소창의 링크를 직접 복사해 주세요!");
       }
-      document.body.removeChild(temp);
+      if (line.trim()) ctx.fillText(line.trim(), x, curY);
     }
 
-    // 이벤트 바인딩
-    document.getElementById("btn-start").addEventListener("click", () => {
-      currentIndex = 0;
-      answers = [];
-      isTransitioning = false;
-      renderQuestion(0);
-      showScreen("question");
-    });
+    function renderUnlockState() {
+      const data = TYPES[currentResultKey];
+      const matchName = document.getElementById("matchName");
+      const matchLocked = document.getElementById("matchLocked");
+      const matchUnlocked = document.getElementById("matchUnlocked");
+      const lockedSection = document.getElementById("lockedSection");
+      const unlockedSection = document.getElementById("unlockedSection");
+      const agreeCheck = document.getElementById("agreeCheck");
+      const unlockBtn = document.getElementById("unlockBtn");
 
-    document.getElementById("btn-back").addEventListener("click", () => {
-      if (isTransitioning) return;
-      if (currentIndex > 0) {
-        currentIndex -= 1;
-        renderQuestion(currentIndex);
+      if (!isUnlocked) {
+        matchName.textContent = "****유형";
+        matchLocked.classList.remove("hidden");
+        matchUnlocked.classList.add("hidden");
+        lockedSection.classList.remove("hidden");
+        unlockedSection.classList.add("hidden");
+        unlockBtn.disabled = !agreeCheck.checked;
       } else {
-        showScreen("intro");
+        const total = calcMatchScore(data.matchScores);
+        matchName.textContent = `${data.bestMatch} 유형`;
+        matchLocked.classList.add("hidden");
+        matchUnlocked.classList.remove("hidden");
+        matchUnlocked.innerHTML = `
+          <p style="margin:0 0 6px; font-weight:700; color:#be123c;">매칭 지수 ${total}점</p>
+          <p style="margin:0 0 4px;"><strong>끌리는 이유:</strong> ${data.whyAttracted}</p>
+          <p style="margin:0 0 4px;"><strong>충돌 포인트:</strong> ${data.frictionPoint}</p>
+          <p style="margin:0;"><strong>첫 대화 팁:</strong> ${data.firstMessage}</p>
+        `;
+        lockedSection.classList.add("hidden");
+        unlockedSection.classList.remove("hidden");
+      }
+
+      if (!document.getElementById("sharePanel").classList.contains("hidden")) {
+        drawShareCard();
+      }
+    }
+
+    function showResult() {
+      const scores = computeScores();
+      currentResultKey = detectType(scores);
+      const data = TYPES[currentResultKey];
+      isUnlocked = false;
+
+      document.getElementById("resType").textContent = currentResultKey;
+      document.getElementById("resHeadline").textContent = data.headline;
+      document.getElementById("scoreTempo").textContent = `${scores.tempo}점`;
+      document.getElementById("scoreComplement").textContent = `${scores.complement}점`;
+      document.getElementById("scoreConflict").textContent = `${scores.conflict}점`;
+      document.getElementById("resSnapshot").textContent = data.snapshot;
+      document.getElementById("matchTease").textContent = data.tease;
+      document.getElementById("resChips").innerHTML = data.keywords.map((k) => `<span class="chip">#${k}</span>`).join("");
+
+      const first = data.flaws[0];
+      document.getElementById("previewFlawBox").innerHTML = `
+        <div class="row-between">
+          <strong>1. ${first.title}</strong>
+          <span class="badge" style="background:#fff; font-size:10px;">무료 선공개</span>
+        </div>
+        <p style="margin:8px 0 4px;"><strong>오해 장면:</strong> ${first.misunderstanding}</p>
+        <div class="buffer">완충 행동: ${first.bufferAction}</div>
+      `;
+
+      const rest = data.flaws.slice(1);
+      document.getElementById("lockedList").innerHTML = rest
+        .map((f, i) => `<div class="locked-item"><span>${i + 2}. ${f.title}</span><span>🔒</span></div>`)
+        .join("");
+
+      document.getElementById("unlockedFlaws").innerHTML = rest
+        .map((f, i) => `
+          <div class="flaw-card">
+            <strong>${i + 2}. ${f.title}</strong>
+            <p style="margin:6px 0 4px;"><strong>오해 장면:</strong> ${f.misunderstanding}</p>
+            <p style="margin:0;"><strong>숨은 의도:</strong> ${f.defenseIntent}</p>
+            <div class="buffer">완충 행동: ${f.bufferAction}</div>
+          </div>
+        `).join("");
+
+      document.getElementById("playbookBox").innerHTML = `
+        <div style="font-weight:700; margin-bottom:8px;">💡 실전 매력 극대화 가이드</div>
+        <p style="margin:0 0 6px;"><strong>호감 신호:</strong> ${data.playbook.signal}</p>
+        <p style="margin:0 0 6px;"><strong>템포 조절:</strong> ${data.playbook.pacing}</p>
+        <p style="margin:0;"><strong>데이트 강점:</strong> ${data.playbook.date}</p>
+      `;
+
+      document.getElementById("sharePanel").classList.add("hidden");
+      document.getElementById("shareStatus").textContent = "";
+      renderUnlockState();
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("toggleShareBtn").addEventListener("click", () => {
+      const panel = document.getElementById("sharePanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) drawShareCard();
+    });
+
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const url = drawShareCard();
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentResultKey}-결과카드.png`;
+      a.click();
+      document.getElementById("shareStatus").textContent = "PNG 저장 완료! 인스타 스토리·카톡에서 이미지를 선택해 공유해 보세요.";
+    });
+
+    document.getElementById("nativeShareBtn").addEventListener("click", async () => {
+      const url = drawShareCard();
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], `${currentResultKey}-결과카드.png`, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: `나의 유형: ${currentResultKey}`,
+            text: `나와 잘 맞는 유형은 ${isUnlocked ? TYPES[currentResultKey].bestMatch + " 유형" : "****유형"}이에요.`,
+            files: [file]
+          });
+          document.getElementById("shareStatus").textContent = "공유 시트를 열었습니다.";
+        } catch (_) {
+          document.getElementById("shareStatus").textContent = "공유가 취소되었습니다.";
+        }
+      } else {
+        document.getElementById("shareStatus").textContent = "이 브라우저는 직접 파일 공유를 지원하지 않아 PNG 다운로드를 이용해 주세요.";
       }
     });
 
-    choiceABtn.addEventListener("click", () => handleSelect("a"));
-    choiceBBtn.addEventListener("click", () => handleSelect("b"));
-    document.getElementById("btn-share-top").addEventListener("click", copyLink);
-    document.getElementById("btn-copy-link").addEventListener("click", copyLink);
-
-    document.getElementById("btn-restart").addEventListener("click", () => {
-      currentIndex = 0;
-      answers = [];
-      isTransitioning = false;
-      showScreen("intro");
+    prevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) { currentIdx -= 1; renderQuestion(); }
     });
+    document.getElementById("agreeCheck").addEventListener("change", (e) => {
+      document.getElementById("unlockBtn").disabled = !e.target.checked;
+    });
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      if (!document.getElementById("agreeCheck").checked) return;
+      isUnlocked = true;
+      renderUnlockState();
+    });
+    document.getElementById("lockAgainBtn").addEventListener("click", () => {
+      isUnlocked = false;
+      renderUnlockState();
+    });
+    document.getElementById("retakeBtn").addEventListener("click", () => {
+      currentIdx = 0;
+      answers.fill(null);
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    renderQuestion();
   </script>
 </body>
 </html>
